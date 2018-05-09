@@ -1,7 +1,7 @@
-前提：  
+## 0. 前提  
 CentOS7.4を最小構成でインストール  
-SELinuxをdisable  
-firewalldをdisable
+SELinuxをdisable（テスト環境のため）  
+firewalldをdisable（テスト環境のため）  
 
 ## 1. パッケージインストール  
 	# yum -y install emacs git epel-release
@@ -36,5 +36,17 @@ firewalldをdisable
 	# su - postgres  
 	$ psql -l  
 	$ createuser -S -D -R -P ckan_default  
+	$ exit
+  
+pg_hba.confを修正
+	# emacs -nw /var/lib/pgsql/9.6/data/pg_hba.conf 
+以下の行を修正  
+  
+	local   all         postgres                          ident
+	local   all         all                               md5
+	# IPv4 local connections:
+	host    all         all         127.0.0.1/32          md5
+	# IPv6 local connections:
+	host    all         all         ::1/128               md5
 
-
+## 3. 
