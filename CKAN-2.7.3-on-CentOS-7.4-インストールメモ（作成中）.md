@@ -11,7 +11,7 @@ firewalldをdisable（テスト環境のため）
 
 	# emacs -nw /etc/yum.repos.d/CentOS-Base.repo  
 [base]と[update]の最後の行に以下を追記  
-> exclude=postgresql*
+	exclude=postgresql*
   
 必要なパッケージをインストール  
   
@@ -38,7 +38,8 @@ firewalldをdisable（テスト環境のため）
 	$ createuser -S -D -R -P ckan_default  
 	$ exit
   
-pg_hba.confを修正
+/var/lib/pgsql/9.6/data/pg_hba.confを修正  
+  
 	# emacs -nw /var/lib/pgsql/9.6/data/pg_hba.conf 
 以下の行を修正  
   
@@ -49,4 +50,25 @@ pg_hba.confを修正
 	# IPv6 local connections:
 	host    all         all         ::1/128               md5
 
-## 3. 
+## 3. Apache Solr のダウンロードとインストール  
+ダウンロードとインストールスクリプトの実行  
+  
+	# wget http://ftp.jaist.ac.jp/pub/apache/lucene/solr/7.3.0/solr-7.3.0.tgz
+	# cd solr-7.3.0/bin
+	# ./install_solr_service.sh /root/solr-7.3.0.tgz
+  
+コア作成  
+  
+	# su solr
+	# cd /opt/solr/bin
+	# ./solr create -c ckan
+  
+自動起動  
+  
+	# systemctl enable solr
+  
+再起動して起動しているか確認する  
+  
+	# init 6
+  
+> http://　hostname　:8983/solrにアクセスしてSole Adminの画面が表示されることを確認
