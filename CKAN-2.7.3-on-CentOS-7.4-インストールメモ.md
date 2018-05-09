@@ -31,7 +31,8 @@ firewalldをdisable
 	# systemctl start postgresql-9.6.service
 	# systemctl enable postgresql-9.6.service  
   
-ユーザーとDBの作成
+ユーザーとDBの作成  
+  
 	# su - postgres  
 	$ psql -l  
 	$ createuser -S -D -R -P ckan_default  
