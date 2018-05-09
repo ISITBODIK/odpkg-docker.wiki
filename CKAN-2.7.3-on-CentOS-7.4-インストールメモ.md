@@ -21,17 +21,19 @@ firewalldをdisable
 	# yum -y localinstall https://yum.postgresql.org/9.6/redhat/rhel-7.4-x86_64/pgdg-centos96-9.6-3.noarch.rpm  
 	# yum -y install postgresql96-server postgresql96-devel postgresql96-contrib postgresql96  
   
-### エンコードをUTF-8にする
-`export PGSETUP_INITDB_OPTIONS="--encoding=UTF-8 --no-locale"`  
-`/usr/pgsql-9.6/bin/postgresql96-setup initdb`  
+エンコードをUTF-8にする
   
-### 立ち上げて、自動起動にする  
-`systemctl start postgresql-9.6.service`
-`systemctl enable postgresql-9.6.service`  
+	# export PGSETUP_INITDB_OPTIONS="--encoding=UTF-8 --no-locale"  
+	# /usr/pgsql-9.6/bin/postgresql96-setup initdb    
   
-### ユーザーとDBの作成
-`su - postgres`  
-`psql -l`  
-`createuser -S -D -R -P ckan_default`  
+立ち上げて、自動起動にする  
+  
+	# systemctl start postgresql-9.6.service
+	# systemctl enable postgresql-9.6.service  
+  
+ユーザーとDBの作成
+	# su - postgres  
+	$ psql -l  
+	$ createuser -S -D -R -P ckan_default  
 
 
