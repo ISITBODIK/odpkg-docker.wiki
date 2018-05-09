@@ -72,3 +72,30 @@ firewalldをdisable（テスト環境のため）
 	# init 6
   
 > http://　hostname　:8983/solrにアクセスしてSole Adminの画面が表示されることを確認
+
+## 4. CKANのダウンロードとPythonモジュールのインストール
+	# pip install --upgrade pip
+	# pip install PasteDeploy
+	# pip install PasteScript
+  
+CKANユーザーの作成  
+  
+	# useradd -m -s /sbin/nologin -d /usr/lib/ckan -c "CKAN User" ckan
+	# chmod 755 /usr/lib/ckan
+	# mkdir -p /usr/lib/ckan/default
+	# chown ckan:ckan /usr/lib/ckan/default
+	# su -s /bin/bash - ckan
+  
+ポスグレのパスを追記（モジュール導入時にpg_configが見つからないというエラーが出る）
+  
+	# export PATH=/usr/pgsql-9.6/bin:$PATH
+  
+CKANのダウンロード
+  
+	# virtualenv --no-site-packages /usr/lib/ckan/default
+	# . /usr/lib/ckan/default/bin/activate
+  
+setuptoolsのバージョンを指定（）
+	# pip install setuptools==20.4
+	# pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.7.3#egg=ckan
+
