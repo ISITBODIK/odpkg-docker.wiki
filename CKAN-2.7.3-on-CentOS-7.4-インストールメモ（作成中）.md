@@ -111,4 +111,15 @@ pytzを事前に導入、pythonモジュール導入時にエラーになるた�
   
   
 ## 5. CKANの設定
+  
+設定ファイルを作成  
+  
+	# mkdir -p /etc/ckan/default
+	# chown -R ckan:ckan /etc/ckan/
+	# su -s /bin/bash - ckan
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/bin
+	# ./paster make-config ckan /etc/ckan/default/development.ini
+  
+
 
