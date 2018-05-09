@@ -4,8 +4,8 @@ SELinuxをdisable
 テスト環境なのでfirewalldを止めています  
 
 ## 1. パッケージインストール  
-`yum -y install emacs git epel-release`   
-`yum -y groupinstall base "Development tools"`  
+	yum -y install emacs git epel-release
+	yum -y groupinstall base "Development tools"  
   
 ### 標準でインストールするとPostgreSQL9.2がインストールされるのでyumから外す  
 `emacs -nw /etc/yum.repos.d/CentOS-Base.repo`  
