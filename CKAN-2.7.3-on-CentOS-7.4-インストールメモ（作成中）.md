@@ -73,7 +73,7 @@ firewalldをdisable（テスト環境のため）
   
 	# init 6
   
-> http://　hostname　:8983/solrにアクセスしてSole Adminの画面が表示されることを確認
+> http://　hostname　:8983/solrにアクセスしてSolr Adminの画面が表示されることを確認
   
   
 ## 4. CKANのダウンロードとPythonモジュールのインストール
