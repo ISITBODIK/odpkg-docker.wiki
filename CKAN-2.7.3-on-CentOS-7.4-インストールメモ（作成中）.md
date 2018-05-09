@@ -121,5 +121,11 @@ pytzを事前に導入、pythonモジュール導入時にエラーになるた�
 	# cd /usr/lib/ckan/default/bin
 	# ./paster make-config ckan /etc/ckan/default/development.ini
   
-
-
+/etc/ckan/default/development.iniを修正する
+  
+	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default  #passは2で設定したもの
+	host = x.x.x.x
+	port = 80
+	ckan.site_url = http://hostname
+	ckan.site_id = default
+	solr_url = http://hostname:8983/solr/ckan
