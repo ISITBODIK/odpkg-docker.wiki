@@ -16,7 +16,8 @@ firewalldをdisable（テスト環境のため）
 必要なパッケージをインストール  
   
 	# yum -y install httpd mod_wsgi mod_ssl xml-commons libxml2-devel libxslt-devel java-1.8.0-openjdk-devel xalan-j2 redis mercurial python-devel python-virtualenv policycoreutils-python python-pip
-
+  
+  
 ## 2. PostgreSQL9.6のインストール
 	# yum -y localinstall https://yum.postgresql.org/9.6/redhat/rhel-7.4-x86_64/pgdg-centos96-9.6-3.noarch.rpm  
 	# yum -y install postgresql96-server postgresql96-devel postgresql96-contrib postgresql96  
@@ -49,7 +50,8 @@ firewalldをdisable（テスト環境のため）
 	host    all         all         127.0.0.1/32          md5
 	# IPv6 local connections:
 	host    all         all         ::1/128               md5
-
+  
+  
 ## 3. Apache Solr のダウンロードとインストール  
 ダウンロードとインストールスクリプトの実行  
   
@@ -72,7 +74,8 @@ firewalldをdisable（テスト環境のため）
 	# init 6
   
 > http://　hostname　:8983/solrにアクセスしてSole Adminの画面が表示されることを確認
-
+  
+  
 ## 4. CKANのダウンロードとPythonモジュールのインストール
 	# pip install --upgrade pip
 	# pip install PasteDeploy
@@ -88,14 +91,24 @@ CKANユーザーの作成
   
 ポスグレのパスを追記（モジュール導入時にpg_configが見つからないというエラーが出る）
   
-	# export PATH=/usr/pgsql-9.6/bin:$PATH
+	$ export PATH=/usr/pgsql-9.6/bin:$PATH
   
 CKANのダウンロード
   
-	# virtualenv --no-site-packages /usr/lib/ckan/default
-	# . /usr/lib/ckan/default/bin/activate
+	$ virtualenv --no-site-packages /usr/lib/ckan/default
+	$ . /usr/lib/ckan/default/bin/activate
   
-setuptoolsのバージョンを指定（）
-	# pip install setuptools==20.4
-	# pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.7.3#egg=ckan
+setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/ckan/default/src/ckan/requirement-setuptools.txt）  
+  
+	$ pip install setuptools==20.4
+	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.7.3#egg=ckan
+  
+pytzを事前に導入、pythonモジュール導入時にエラーになるため  
+  
+	$ pip install pytz
+	$ pip install --ignore-installed -r /usr/lib/ckan/default/src/ckan/pip-requirements-docs.txt
+	$ exit
+  
+  
+## 5. CKANの設定
 
