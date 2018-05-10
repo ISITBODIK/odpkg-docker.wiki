@@ -135,6 +135,47 @@ managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正
   
 	<schemaFactory class="ClassicIndexSchemaFactory"/>
   
+managed-schema用の設定を削除  
+以下の行をすべて削除する   
+  
+	  <updateProcessor class="solr.AddSchemaFieldsUpdateProcessorFactory" name="add-schema-fields">
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.String</str>
+	      <str name="fieldType">text_general</str>
+	      <lst name="copyField">
+	        <str name="dest">*_str</str>
+	        <int name="maxChars">256</int>
+	      </lst>
+	      <!-- Use as default mapping instead of defaultFieldType -->
+	      <bool name="default">true</bool>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Boolean</str>
+	      <str name="fieldType">booleans</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.util.Date</str>
+	      <str name="fieldType">pdates</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Long</str>
+	      <str name="valueClass">java.lang.Integer</str>
+	      <str name="fieldType">plongs</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Number</str>
+	      <str name="fieldType">pdoubles</str>
+	    </lst>
+	  </updateProcessor>
+
+	  <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
+	  <updateRequestProcessorChain name="add-unknown-fields-to-the-schema" default="${update.autoCreateFields:true}"
+	           processor="uuid,remove-blank,field-name-mutating,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields">
+	    <processor class="solr.LogUpdateProcessorFactory"/>
+	    <processor class="solr.DistributedUpdateProcessorFactory"/>
+	    <processor class="solr.RunUpdateProcessorFactory"/>
+	  </updateRequestProcessorChain>
+  
 schema.xmlに記載されていた、defaultSearchFieldとsolrQueryParser defaultOperatorがSolr 7からサポートされなくなったので、solrconfig.xmlのrequestHandlerに、dfとq.opの2行を追加する。  
   
 	<requestHandler name="/select" class="solr.SearchHandler">
