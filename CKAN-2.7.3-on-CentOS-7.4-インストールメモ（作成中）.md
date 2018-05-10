@@ -135,6 +135,16 @@ managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正
   
 	<schemaFactory class="ClassicIndexSchemaFactory"/>
   
+schema.xmlに記載されていた、defaultSearchFieldとsolrQueryParser defaultOperatorがSolr 7からサポートされなくなったので、solrconfig.xmlのrequestHandlerに、dfとq.opを追加する。  
+  
+	<requestHandler name="/select" class="solr.SearchHandler">
+	  <lst name="defaults">
+	    <str name="echoParams">explicit</str>
+	    <int name="rows">10</int>
+	    **<str name="df">text</str>**
+	    **<str name="q.op">AND</str>**
+	  </lst>
+  
 managed-schemaを削除する  
   
 	# rm /var/solr/data/ckan/conf/managed-schema  
