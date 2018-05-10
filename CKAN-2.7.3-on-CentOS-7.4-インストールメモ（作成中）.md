@@ -129,3 +129,16 @@ pytzを事前に導入、pythonモジュール導入時にエラーになるた�
 	ckan.site_url = http://hostname
 	ckan.site_id = default
 	solr_url = http://hostname:8983/solr/ckan
+  
+managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正  
+以下の行を<directoryFactory・・・・>の後くらいに追加する。
+  
+	<schemaFactory class="ClassicIndexSchemaFactory"/>
+  
+managed-schemaを削除する  
+  
+	# rm /var/solr/data/ckan/conf/managed-schema  
+  
+日本語用のschema.xmlを/var/solr/data/ckan/conf/の下にコピーする  
+  
+	schema.xml作成中
