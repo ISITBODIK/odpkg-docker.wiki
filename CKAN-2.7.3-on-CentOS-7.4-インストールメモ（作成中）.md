@@ -136,7 +136,7 @@ managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正
 	<schemaFactory class="ClassicIndexSchemaFactory"/>
   
 managed-schema用の設定を削除  
-以下の行をすべて削除する   
+solrconfig.xmlから、以下の行をすべて削除する   
   
 	  <updateProcessor class="solr.AddSchemaFieldsUpdateProcessorFactory" name="add-schema-fields">
 	    <lst name="typeMapping">
