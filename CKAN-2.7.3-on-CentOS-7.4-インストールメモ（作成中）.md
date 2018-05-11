@@ -246,7 +246,7 @@ httpdを起動して自動起動にする
 /etc/ckan/default/apache.wsgiを以下の内容で新規に作成  
   
 	import os
-	activate_this = os.path.join('/opt/ckan/default/bin/activate_this.py')
+	activate_this = os.path.join('/usr/lib/ckan/default/bin/activate_this.py')
 	execfile(activate_this, dict(__file__=activate_this))
 	
 	from paste.deploy.loadwsgi import loadapp
