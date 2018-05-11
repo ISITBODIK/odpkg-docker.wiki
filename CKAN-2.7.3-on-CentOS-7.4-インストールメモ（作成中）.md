@@ -130,6 +130,34 @@ pytzを事前に導入、pythonモジュール導入時にエラーになるた�
 	ckan.site_id = default
 	solr_url = http://hostname:8983/solr/ckan
   
+(Option)アクセス数を把握するために、以下の2行を追加  
+  
+	ckan.tracking_enabled = true
+	ckanext.stats.cache_enabled = true
+  
+(Option)ユーザー登録できないようにfalseに変更  
+  
+	ckan.auth.create_user_via_web = false
+  
+(Option)言語の設定  
+  
+	## Internationalisation Settings
+	ckan.locale_default = ja
+	ckan.locale_order = ja en
+  
+(Option)ファイルをアップロードするため、以下の3行をコメントアウト
+  
+	## Storage Settings
+	ckan.storage_path = /var/lib/ckan/default
+	ckan.max_resource_size = 100
+	ckan.max_image_size = 10
+  
+(Option)アップロード用のフォルダを作成する  
+  
+	# mkdir -p /var/lib/ckan/default
+	# chown apache:apache /var/lib/ckan/default
+	# chmod u+rwx /var/lib/ckan/default
+  
 managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正  
 以下の行を<directoryFactory・・・・>の後くらいに追加する。
   
@@ -207,5 +235,7 @@ who.iniのシンボリックリンクを作成する
   
 	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
 	$ exit
+  
+ ## 6. Webサーバーの設定  
   
   
