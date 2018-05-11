@@ -238,4 +238,17 @@ who.iniのシンボリックリンクを作成する
   
  ## 6. Webサーバーの設定  
   
+httpdを起動して自動起動にする  
   
+	# systemctl start httpd
+	# systemctl enable httpd
+  
+/etc/ckan/default/apache.wsgiを以下の内容で新規に作成  
+  
+	import os
+	activate_this = os.path.join('/opt/ckan/default/bin/activate_this.py')
+	execfile(activate_this, dict(__file__=activate_this))
+	
+	from paste.deploy.loadwsgi import loadapp
+	from paste.script.util.logging_config import fileConfig
+	fileConfig('/etc/ckan/default/development.ini')
