@@ -304,3 +304,6 @@ ckan_defaultユーザーがオーナーのdatastore_defaultという名前のデ
 	# . /usr/lib/ckan/default/bin/activate
 	# cd /usr/lib/ckan/default/src/ckan
 	# paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini | sudo -u postgres psql --set ON_ERROR_STOP=1
+  
+DataPusherのインストールが必要
+作成中・・・・・
