@@ -252,3 +252,16 @@ httpdを起動して自動起動にする
 	from paste.deploy.loadwsgi import loadapp
 	from paste.script.util.logging_config import fileConfig
 	fileConfig('/etc/ckan/default/development.ini')
+  
+httpd.confを修正  
+  
+	ServerAdmin xxxx@xxx.xx.xx
+	ServerName www.xxxxx.com:80
+  
+WSGIの設定を追記する
+  
+	<Directory /etc/ckan/default>
+	  Options All
+	  AllowOverride All
+	  Require all granted
+	</Directory>
