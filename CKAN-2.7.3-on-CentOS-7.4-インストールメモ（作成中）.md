@@ -192,6 +192,6 @@ managed-schemaを削除する
   
 日本語用のschema.xmlを/var/solr/data/ckan/conf/の下にコピーする  
   
-	[schema.xml for Solr 7.3](https://github.com/isit-public/odpkg-docker/wiki/CKAN-2.7.3-schema.xml-for-Solr-7.3)
+[schema.xml for Solr 7.3](https://github.com/isit-public/odpkg-docker/wiki/CKAN-2.7.3-schema.xml-for-Solr-7.3)
   
   
