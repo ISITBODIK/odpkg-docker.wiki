@@ -249,9 +249,11 @@ httpdを起動して自動起動にする
 	activate_this = os.path.join('/usr/lib/ckan/default/bin/activate_this.py')
 	execfile(activate_this, dict(__file__=activate_this))
 	
-	from paste.deploy.loadwsgi import loadapp
+	from paste.deploy import loadapp
+	config_filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'development.ini')
 	from paste.script.util.logging_config import fileConfig
-	fileConfig('/etc/ckan/default/development.ini')
+	fileConfig(config_filepath)
+	application = loadapp('config:%s' % config_filepath)
   
 httpd.confを修正  
   
