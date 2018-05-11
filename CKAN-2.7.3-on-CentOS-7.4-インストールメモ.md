@@ -280,3 +280,27 @@ WSGIの設定を追記する
 	# su -s /bin/bash - ckan
 	$ . default/bin/activate
 	$ paster --plugin=ckan sysadmin add <username> email="<email address>" -c /etc/ckan/default/development.ini
+
+## 7. DataStoreの設定 （Option）
+  
+このExtentionを入れることで、CSVやExcelファイルがRDB化され、Web APIでデータの中身にアクセスできるようになる  
+  
+detastore_defaultユーザーを作成する（パスワードを設定）
+  
+	# sudo -u postgres createuser -S -D -R -P -l datastore_default  
+
+development.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
+  
+	ckan.plugins = stats text_view image_view recline_view datastore
+	ckan.datastore.write_url = postgresql://ckan_default:pass1@localhost/datastore_default
+	ckan.datastore.read_url = postgresql://datastore_default:pass2@localhost/datastore_default
+  
+ckan_defaultユーザーがオーナーのdatastore_defaultという名前のデータベースを作成
+  
+	# sudo -u postgres createdb -O ckan_default datastore_default -E utf-8  
+  
+パーミッションの設定  
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/src/ckan
+	# paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini | sudo -u postgres psql --set ON_ERROR_STOP=1
