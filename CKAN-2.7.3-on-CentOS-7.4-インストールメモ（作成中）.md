@@ -275,3 +275,8 @@ WSGIの設定を追記する
 	  Require all granted
 	</Directory>
   
+管理ユーザーを登録する  
+  
+	# su -s /bin/bash - ckan
+	$ . default/bin/activate
+	$ paster --plugin=ckan sysadmin add <username> email="<email address>" -c /etc/ckan/default/development.ini
