@@ -194,4 +194,18 @@ managed-schemaを削除する
   
 [schema.xml for Solr 7.3](https://github.com/isit-public/odpkg-docker/wiki/CKAN-2.7.3-schema.xml-for-Solr-7.3)
   
+データベースの初期化 (データベース初期時にエラーがでるためredisを起動しておく) 
+  
+	# systemctl start redis
+	# systemctl enable redis
+	# su -s /bin/bash - ckan
+	$ . default/bin/activate
+	$ cd default/src/ckan
+	$ paster db init -c /etc/ckan/default/development.ini
+  
+who.iniのシンボリックリンクを作成する  
+  
+	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
+	$ exit
+  
   
