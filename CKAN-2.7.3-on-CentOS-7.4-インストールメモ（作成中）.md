@@ -262,8 +262,16 @@ httpd.confを修正
   
 WSGIの設定を追記する
   
+	WSGIScriptAlias / /etc/ckan/default/apache.wsgi
+	WSGIPassAuthorization On
+	
+	WSGIDaemonProcess ckan_default display-name=ckan_default processes=2 threads=15
+	WSGIProcessGroup ckan_default
+	
 	<Directory /etc/ckan/default>
-	  Options All
-	  AllowOverride All
+	  Options Indexes FollowSymLinks
+	  Order allow,deny
+	  Allow from all
 	  Require all granted
 	</Directory>
+  
