@@ -1,0 +1,309 @@
+## 0. 前提  
+CentOS7.4を最小構成でインストール  
+SELinuxをdisable（テスト環境のため）  
+firewalldをdisable（テスト環境のため）  
+
+## 1. パッケージインストール  
+	# yum -y install emacs git epel-release
+	# yum -y groupinstall base "Development tools"  
+  
+標準でインストールするとPostgreSQL9.2がインストールされるのでyumから外す  
+
+	# emacs -nw /etc/yum.repos.d/CentOS-Base.repo  
+[base]と[update]の最後の行に以下を追記  
+	exclude=postgresql*
+  
+必要なパッケージをインストール  
+  
+	# yum -y install httpd mod_wsgi mod_ssl xml-commons libxml2-devel libxslt-devel java-1.8.0-openjdk-devel xalan-j2 redis mercurial python-devel python-virtualenv policycoreutils-python python-pip
+  
+  
+## 2. PostgreSQL9.6のインストール
+	# yum -y localinstall https://yum.postgresql.org/9.6/redhat/rhel-7.4-x86_64/pgdg-centos96-9.6-3.noarch.rpm  
+	# yum -y install postgresql96-server postgresql96-devel postgresql96-contrib postgresql96  
+  
+エンコードをUTF-8にする
+  
+	# export PGSETUP_INITDB_OPTIONS="--encoding=UTF-8 --no-locale"  
+	# /usr/pgsql-9.6/bin/postgresql96-setup initdb    
+  
+立ち上げて、自動起動にする  
+  
+	# systemctl start postgresql-9.6.service
+	# systemctl enable postgresql-9.6.service  
+  
+ユーザーとDBの作成  
+  
+	# su - postgres  
+	$ psql -l  
+	$ createuser -S -D -R -P ckan_default  
+	$ exit
+  
+/var/lib/pgsql/9.6/data/pg_hba.confを修正  
+  
+	# emacs -nw /var/lib/pgsql/9.6/data/pg_hba.conf 
+以下の行を修正  
+  
+	local   all         postgres                          ident
+	local   all         all                               md5
+	# IPv4 local connections:
+	host    all         all         127.0.0.1/32          md5
+	# IPv6 local connections:
+	host    all         all         ::1/128               md5
+  
+  
+## 3. Apache Solr のダウンロードとインストール  
+ダウンロードとインストールスクリプトの実行  
+  
+	# wget http://ftp.jaist.ac.jp/pub/apache/lucene/solr/7.3.0/solr-7.3.0.tgz
+	# cd solr-7.3.0/bin
+	# ./install_solr_service.sh /root/solr-7.3.0.tgz
+  
+コア作成  
+  
+	# su solr
+	# cd /opt/solr/bin
+	# ./solr create -c ckan
+  
+自動起動  
+  
+	# systemctl enable solr
+  
+再起動して起動しているか確認する  
+  
+	# init 6
+  
+> http://　hostname　:8983/solrにアクセスしてSolr Adminの画面が表示されることを確認
+  
+  
+## 4. CKANのダウンロードとPythonモジュールのインストール
+	# pip install --upgrade pip
+	# pip install PasteDeploy
+	# pip install PasteScript
+  
+CKANユーザーの作成  
+  
+	# useradd -m -s /sbin/nologin -d /usr/lib/ckan -c "CKAN User" ckan
+	# chmod 755 /usr/lib/ckan
+	# mkdir -p /usr/lib/ckan/default
+	# chown ckan:ckan /usr/lib/ckan/default
+	# su -s /bin/bash - ckan
+  
+ポスグレのパスを追記（モジュール導入時にpg_configが見つからないというエラーが出る）
+  
+	$ export PATH=/usr/pgsql-9.6/bin:$PATH
+  
+CKANのダウンロード
+  
+	$ virtualenv --no-site-packages /usr/lib/ckan/default
+	$ . /usr/lib/ckan/default/bin/activate
+  
+setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/ckan/default/src/ckan/requirement-setuptools.txt）  
+  
+	$ pip install setuptools==20.4
+	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.7.3#egg=ckan
+  
+pytzを事前に導入、pythonモジュール導入時にエラーになるため  
+  
+	$ pip install pytz
+	$ pip install --ignore-installed -r /usr/lib/ckan/default/src/ckan/pip-requirements-docs.txt
+	$ exit
+  
+  
+## 5. CKANの設定
+  
+設定ファイルを作成  
+  
+	# mkdir -p /etc/ckan/default
+	# chown -R ckan:ckan /etc/ckan/
+	# su -s /bin/bash - ckan
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/bin
+	# ./paster make-config ckan /etc/ckan/default/development.ini
+  
+/etc/ckan/default/development.iniを修正する
+  
+	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default  #passは2で設定したもの
+	host = x.x.x.x
+	port = 80
+	ckan.site_url = http://hostname
+	ckan.site_id = default
+	solr_url = http://hostname:8983/solr/ckan
+  
+(Option)アクセス数を把握するために、以下の2行を追加  
+  
+	ckan.tracking_enabled = true
+	ckanext.stats.cache_enabled = true
+  
+(Option)ユーザー登録できないようにfalseに変更  
+  
+	ckan.auth.create_user_via_web = false
+  
+(Option)言語の設定  
+  
+	## Internationalisation Settings
+	ckan.locale_default = ja
+	ckan.locale_order = ja en
+  
+(Option)ファイルをアップロードするため、以下の3行をコメントアウト
+  
+	## Storage Settings
+	ckan.storage_path = /var/lib/ckan/default
+	ckan.max_resource_size = 100
+	ckan.max_image_size = 10
+  
+(Option)アップロード用のフォルダを作成する  
+  
+	# mkdir -p /var/lib/ckan/default
+	# chown apache:apache /var/lib/ckan/default
+	# chmod u+rwx /var/lib/ckan/default
+  
+managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正  
+以下の行を<directoryFactory・・・・>の後くらいに追加する。
+  
+	<schemaFactory class="ClassicIndexSchemaFactory"/>
+  
+managed-schema用の設定を削除  
+solrconfig.xmlから、以下の行をすべて削除する   
+  
+	  <updateProcessor class="solr.AddSchemaFieldsUpdateProcessorFactory" name="add-schema-fields">
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.String</str>
+	      <str name="fieldType">text_general</str>
+	      <lst name="copyField">
+	        <str name="dest">*_str</str>
+	        <int name="maxChars">256</int>
+	      </lst>
+	      <!-- Use as default mapping instead of defaultFieldType -->
+	      <bool name="default">true</bool>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Boolean</str>
+	      <str name="fieldType">booleans</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.util.Date</str>
+	      <str name="fieldType">pdates</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Long</str>
+	      <str name="valueClass">java.lang.Integer</str>
+	      <str name="fieldType">plongs</str>
+	    </lst>
+	    <lst name="typeMapping">
+	      <str name="valueClass">java.lang.Number</str>
+	      <str name="fieldType">pdoubles</str>
+	    </lst>
+	  </updateProcessor>
+
+	  <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
+	  <updateRequestProcessorChain name="add-unknown-fields-to-the-schema" default="${update.autoCreateFields:true}"
+	           processor="uuid,remove-blank,field-name-mutating,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields">
+	    <processor class="solr.LogUpdateProcessorFactory"/>
+	    <processor class="solr.DistributedUpdateProcessorFactory"/>
+	    <processor class="solr.RunUpdateProcessorFactory"/>
+	  </updateRequestProcessorChain>
+  
+schema.xmlに記載されていた、defaultSearchFieldとsolrQueryParser defaultOperatorがSolr 7からサポートされなくなったので、solrconfig.xmlのrequestHandlerに、dfとq.opの2行を追加する。  
+  
+	<requestHandler name="/select" class="solr.SearchHandler">
+	  <lst name="defaults">
+	    <str name="echoParams">explicit</str>
+	    <int name="rows">10</int>
+	    <str name="df">text</str>
+	    <str name="q.op">AND</str>
+	  </lst>
+  
+managed-schemaを削除する  
+  
+	# rm /var/solr/data/ckan/conf/managed-schema  
+  
+日本語用のschema.xmlを/var/solr/data/ckan/conf/の下にコピーする  
+  
+[schema.xml for Solr 7.3](https://github.com/isit-public/odpkg-docker/wiki/CKAN-2.7.3-schema.xml-for-Solr-7.3)
+  
+データベースの初期化 (データベース初期時にエラーがでるためredisを起動しておく) 
+  
+	# systemctl start redis
+	# systemctl enable redis
+	# su -s /bin/bash - ckan
+	$ . default/bin/activate
+	$ cd default/src/ckan
+	$ paster db init -c /etc/ckan/default/development.ini
+  
+who.iniのシンボリックリンクを作成する  
+  
+	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
+	$ exit
+  
+ ## 6. Webサーバーの設定  
+  
+httpdを起動して自動起動にする  
+  
+	# systemctl start httpd
+	# systemctl enable httpd
+  
+/etc/ckan/default/apache.wsgiを以下の内容で新規に作成  
+  
+	import os
+	activate_this = os.path.join('/usr/lib/ckan/default/bin/activate_this.py')
+	execfile(activate_this, dict(__file__=activate_this))
+	
+	from paste.deploy import loadapp
+	config_filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'development.ini')
+	from paste.script.util.logging_config import fileConfig
+	fileConfig(config_filepath)
+	application = loadapp('config:%s' % config_filepath)
+  
+httpd.confを修正  
+  
+	ServerAdmin xxxx@xxx.xx.xx
+	ServerName www.xxxxx.com:80
+  
+WSGIの設定を追記する
+  
+	WSGIScriptAlias / /etc/ckan/default/apache.wsgi
+	WSGIPassAuthorization On
+	
+	WSGIDaemonProcess ckan_default display-name=ckan_default processes=2 threads=15
+	WSGIProcessGroup ckan_default
+	
+	<Directory /etc/ckan/default>
+	  Options Indexes FollowSymLinks
+	  Order allow,deny
+	  Allow from all
+	  Require all granted
+	</Directory>
+  
+管理ユーザーを登録する  
+  
+	# su -s /bin/bash - ckan
+	$ . default/bin/activate
+	$ paster --plugin=ckan sysadmin add <username> email="<email address>" -c /etc/ckan/default/development.ini
+
+## 7. DataStoreの設定 （Option）
+  
+このExtentionを入れることで、CSVやExcelファイルがRDB化され、Web APIでデータの中身にアクセスできるようになる  
+  
+detastore_defaultユーザーを作成する（パスワードを設定）
+  
+	# sudo -u postgres createuser -S -D -R -P -l datastore_default  
+
+development.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
+  
+	ckan.plugins = stats text_view image_view recline_view datastore
+	ckan.datastore.write_url = postgresql://ckan_default:pass1@localhost/datastore_default
+	ckan.datastore.read_url = postgresql://datastore_default:pass2@localhost/datastore_default
+  
+ckan_defaultユーザーがオーナーのdatastore_defaultという名前のデータベースを作成
+  
+	# sudo -u postgres createdb -O ckan_default datastore_default -E utf-8  
+  
+パーミッションの設定  
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/src/ckan
+	# paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini | sudo -u postgres psql --set ON_ERROR_STOP=1
+  
+DataPusherのインストールが必要  
+作成中・・・・・  
