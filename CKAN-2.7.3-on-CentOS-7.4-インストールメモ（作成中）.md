@@ -63,8 +63,9 @@ firewalldをdisable（テスト環境のため）
 コア作成  
   
 	# su solr
-	# cd /opt/solr/bin
-	# ./solr create -c ckan
+	$ cd /opt/solr/bin
+	$ ./solr create -c ckan
+	$ exit
   
 自動起動  
   
