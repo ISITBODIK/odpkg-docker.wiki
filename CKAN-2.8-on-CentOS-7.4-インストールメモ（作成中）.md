@@ -57,6 +57,7 @@ firewalldをdisable（テスト環境のため）
 ダウンロードとインストールスクリプトの実行  
   
 	# wget http://ftp.jaist.ac.jp/pub/apache/lucene/solr/7.3.0/solr-7.3.0.tgz
+	# tar xzvf solr-7.3.0.tgz
 	# cd solr-7.3.0/bin
 	# ./install_solr_service.sh /root/solr-7.3.0.tgz
   
@@ -65,6 +66,7 @@ firewalldをdisable（テスト環境のため）
 	# su solr
 	# cd /opt/solr/bin
 	# ./solr create -c ckan
+	# exit
   
 自動起動  
   
