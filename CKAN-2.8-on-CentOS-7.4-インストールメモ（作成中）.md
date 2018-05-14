@@ -7,7 +7,6 @@ firewalldをdisable（テスト環境のため）
 	# yum -y install emacs git epel-release
 	# yum -y groupinstall base "Development tools"  
 	# yum -y install kernel-devel libffi-devel.x86_64
-	# yum -y update  
       
 標準でインストールするとPostgreSQL9.2がインストールされるのでyumから外す  
   
