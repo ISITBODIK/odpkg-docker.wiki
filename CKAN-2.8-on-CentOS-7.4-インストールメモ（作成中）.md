@@ -64,9 +64,9 @@ firewalldをdisable（テスト環境のため）
 コア作成  
   
 	# su solr
-	# cd /opt/solr/bin
-	# ./solr create -c ckan
-	# exit
+	$ cd /opt/solr/bin
+	$ ./solr create -c ckan
+	$ exit
   
 自動起動  
   
@@ -80,7 +80,6 @@ firewalldをdisable（テスト環境のため）
   
   
 ## 4. CKANのダウンロードとPythonモジュールのインストール
-	# pip install --upgrade pip
 	# pip install PasteDeploy
 	# pip install PasteScript
   
@@ -104,6 +103,7 @@ CKANのダウンロード
 setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/ckan/default/src/ckan/requirement-setuptools.txt）  
   
 	$ pip install setuptools==36.1
+	$ pip install --upgrade pip
 	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.8.0#egg=ckan
   
 pytzを事前に導入、pythonモジュール導入時にエラーになるため  
