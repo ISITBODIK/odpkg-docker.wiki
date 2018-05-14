@@ -6,9 +6,10 @@ firewalldをdisable（テスト環境のため）
 ## 1. パッケージインストール  
 	# yum -y install emacs git epel-release
 	# yum -y groupinstall base "Development tools"  
-  
+	# yum -y install kernel-devel kernel-headers libffi-devel.x86_64   
+    
 標準でインストールするとPostgreSQL9.2がインストールされるのでyumから外す  
-
+  
 	# emacs -nw /etc/yum.repos.d/CentOS-Base.repo  
 [base]と[update]の最後の行に以下を追記  
 	exclude=postgresql*
