@@ -108,7 +108,6 @@ setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/
   
 pytzを事前に導入、pythonモジュール導入時にエラーになるため  
   
-	$ pip install pytz
 	$ pip install --ignore-installed -r /usr/lib/ckan/default/src/ckan/pip-requirements-docs.txt
 	$ exit
   
