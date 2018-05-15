@@ -281,6 +281,11 @@ WSGIの設定を追記する
 	# su -s /bin/bash - ckan
 	$ . default/bin/activate
 	$ paster --plugin=ckan sysadmin add <username> email="<email address>" -c /etc/ckan/default/development.ini
+	$ exit 
+    
+アップロード用のフォルダのオーナーを変更
+  
+	# chown -R apache:apache /var/lib/ckan/default
 
 ## 7. DataStoreの設定 （Option）
   
