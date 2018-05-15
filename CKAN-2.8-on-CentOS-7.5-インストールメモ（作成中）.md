@@ -311,5 +311,16 @@ detastore_defaultユーザーとDBを作成する（パスワードを設定）
 	# cd /usr/lib/ckan/default/src/ckan
 	# paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini | sudo -u postgres psql --set ON_ERROR_STOP=1
   
-DataPusherのインストールが必要  
-作成中・・・・・  
+DataPusherをインストール  
+  
+	# virtualenv /usr/lib/ckan/datapusher
+	# mkdir /usr/lib/ckan/datapusher/src
+	# cd /usr/lib/ckan/datapusher/src
+	# git clone -b stable https://github.com/ckan/datapusher.git
+  
+必要なPythonモジュールのインストール  
+  
+	# cd datapusher
+	# pip install --upgrade pip
+	# /usr/lib/ckan/datapusher/bin/pip install -r requirements.txt
+	# /usr/lib/ckan/datapusher/bin/python setup.py develop
