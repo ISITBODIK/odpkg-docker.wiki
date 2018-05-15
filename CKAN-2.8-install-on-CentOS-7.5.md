@@ -13,7 +13,7 @@ firewalldをdisable（テスト環境のため）
   
 	exclude=postgresql*
   
-必要なパッケージをインストール  
+必要なパッケージをインストール  (すでにインストールされているものもあります)
   
 	# yum -y install git httpd mod_wsgi mod_ssl xml-commons libxml2-devel libxslt-devel java-1.8.0-openjdk-devel xalan-j2 redis mercurial python-devel python-virtualenv policycoreutils-python python-pip
   
