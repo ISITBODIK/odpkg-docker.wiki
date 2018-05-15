@@ -367,4 +367,20 @@ DataPusherをインストール
   
 httpdを再起動する
   
-	# systemctl start httpd
+	# systemctl start httpd  
+  
+## 8. PDF Viewの設定 （Option）  
+標準ではPDFのビューが入っていないため追加する  
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/src/ckan
+	# pip install ckanext-pdfview
+  
+ /etc/ckan/default/development.iniを修正する  
+  
+	ckan.plugins = stats text_view image_view recline_view pdf_view datastore datapusher 
+	ckan.views.default_views = image_view text_view recline_view pdf_view
+  
+httpdを再起動する
+  
+	# systemctl start httpd 
