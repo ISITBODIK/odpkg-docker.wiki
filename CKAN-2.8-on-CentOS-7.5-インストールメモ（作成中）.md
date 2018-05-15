@@ -1,5 +1,5 @@
 ## 0. 前提  
-CentOS7.4を最小構成でインストール  
+CentOS7.5を最小構成でインストール  
 SELinuxをdisable（テスト環境のため）  
 firewalldをdisable（テスト環境のため）  
 
