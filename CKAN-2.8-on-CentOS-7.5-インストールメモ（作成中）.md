@@ -324,3 +324,9 @@ DataPusherをインストール
 	# pip install --upgrade pip
 	# /usr/lib/ckan/datapusher/bin/pip install -r requirements.txt
 	# /usr/lib/ckan/datapusher/bin/python setup.py develop
+  
+コンフィグファイルのコピー  
+  
+	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher.wsgi /etc/ckan/
+	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher_settings.py /etc/ckan/
+  
