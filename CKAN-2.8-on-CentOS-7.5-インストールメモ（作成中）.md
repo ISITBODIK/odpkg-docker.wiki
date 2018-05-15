@@ -226,7 +226,6 @@ managed-schemaを削除する
 who.iniのシンボリックリンクを作成する  
   
 	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
-	$ exit
   
 データベースの初期化 (データベース初期時にエラーがでるためredisを起動しておく) 
   
@@ -236,7 +235,7 @@ who.iniのシンボリックリンクを作成する
 	$ . default/bin/activate
 	$ cd default/src/ckan
 	$ paster db init -c /etc/ckan/default/development.ini
-  
+	$ exit  
   
  ## 6. Webサーバーの設定  
   
