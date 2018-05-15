@@ -106,7 +106,7 @@ setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/
 	$ pip install setuptools==36.1
 	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.8.0#egg=ckan
   
-pytzを事前に導入、pythonモジュール導入時にエラーになるため  
+requirementsのpythonモジュールをインストール  
   
 	$ pip install --ignore-installed -r /usr/lib/ckan/default/src/ckan/pip-requirements-docs.txt
 	$ exit
