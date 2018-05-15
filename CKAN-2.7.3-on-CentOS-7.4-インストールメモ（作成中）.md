@@ -38,6 +38,7 @@ firewalldをdisable（テスト環境のため）
 	# su - postgres  
 	$ psql -l  
 	$ createuser -S -D -R -P ckan_default  
+	$ createdb -O ckan_default ckan_default -E utf-8
 	$ exit
   
 /var/lib/pgsql/9.6/data/pg_hba.confを修正  
