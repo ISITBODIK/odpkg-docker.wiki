@@ -292,19 +292,18 @@ WSGIの設定を追記する
   
 このExtentionを入れることで、CSVやExcelファイルがRDB化され、Web APIでデータの中身にアクセスできるようになる  
   
-detastore_defaultユーザーを作成する（パスワードを設定）
+detastore_defaultユーザーとDBを作成する（パスワードを設定）
   
-	# sudo -u postgres createuser -S -D -R -P -l datastore_default  
+	# su - postgres  
+	$ createuser -S -D -R -P -l datastore_default  
+	$ createdb -O ckan_default datastore_default -E utf-8  
+	$ exit	
 
-development.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
+/etc/ckan/defaultdevelopment.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
   
 	ckan.plugins = stats text_view image_view recline_view datastore
 	ckan.datastore.write_url = postgresql://ckan_default:pass1@localhost/datastore_default
 	ckan.datastore.read_url = postgresql://datastore_default:pass2@localhost/datastore_default
-  
-ckan_defaultユーザーがオーナーのdatastore_defaultという名前のデータベースを作成
-  
-	# sudo -u postgres createdb -O ckan_default datastore_default -E utf-8  
   
 パーミッションの設定  
   
