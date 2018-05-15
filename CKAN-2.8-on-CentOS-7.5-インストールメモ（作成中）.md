@@ -41,9 +41,7 @@ firewalldをdisable（テスト環境のため）
 	$ exit
   
 /var/lib/pgsql/9.6/data/pg_hba.confを修正  
-  
-	# emacs -nw /var/lib/pgsql/9.6/data/pg_hba.conf 
-以下の行を修正  
+以下の行を修正する  
   
 	local   all         postgres                          ident
 	local   all         all                               md5
