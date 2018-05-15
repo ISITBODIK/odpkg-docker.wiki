@@ -4,7 +4,7 @@ SELinuxをdisable（テスト環境のため）
 firewalldをdisable（テスト環境のため）  
 
 ## 1. パッケージインストール  
-	# yum -y install emacs git epel-release
+	# yum -y install emacs epel-release
 	# yum -y groupinstall base "Development tools"  
 	# yum -y install kernel-devel libffi-devel.x86_64
       
@@ -16,7 +16,7 @@ firewalldをdisable（テスト環境のため）
   
 必要なパッケージをインストール  
   
-	# yum -y install httpd mod_wsgi mod_ssl xml-commons libxml2-devel libxslt-devel java-1.8.0-openjdk-devel xalan-j2 redis mercurial python-devel python-virtualenv policycoreutils-python python-pip
+	# yum -y install git httpd mod_wsgi mod_ssl xml-commons libxml2-devel libxslt-devel java-1.8.0-openjdk-devel xalan-j2 redis mercurial python-devel python-virtualenv policycoreutils-python python-pip
   
   
 ## 2. PostgreSQL9.6のインストール
