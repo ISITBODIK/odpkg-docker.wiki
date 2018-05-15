@@ -330,7 +330,8 @@ DataPusherをインストール
 	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher.wsgi /etc/ckan/
 	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher_settings.py /etc/ckan/
   
-/etc/httpd/conf/httpd.confに以下の行を追加
+/etc/httpd/conf/httpd.confに以下の行を追加  
+  
 	Listen 8800
 	
 	#for DataPusher
