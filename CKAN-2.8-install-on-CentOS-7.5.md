@@ -337,7 +337,7 @@ DataPusherをインストール
 	
 	<VirtualHost *:8800>
 	
-	    ServerName test3.bodik.jp:8800
+	    ServerName <hostname> :8800
 	
 	    # this is our app
 	    WSGIScriptAlias / /etc/ckan/datapusher.wsgi
