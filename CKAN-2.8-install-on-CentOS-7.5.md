@@ -359,6 +359,12 @@ DataPusherをインストール
 	
 	</VirtualHost>
   
+ /etc/ckan/default/development.iniを修正する  
+  
+	ckan.plugins = stats text_view image_view recline_view datastore datapusher (最後にdatapusherを追加)
+	ckan.datapusher.formats = ・・・　（コメントアウト）
+	ckan.datapusher.url = http:// <hostname> :8800/ （コメントアウトしてホスト名を入力）
+  
 httpdを再起動する
   
 	# systemctl start httpd
