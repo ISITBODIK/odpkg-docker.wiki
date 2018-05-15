@@ -330,3 +330,32 @@ DataPusherをインストール
 	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher.wsgi /etc/ckan/
 	# cp /usr/lib/ckan/datapusher/src/datapusher/deployment/datapusher_settings.py /etc/ckan/
   
+/etc/httpd/conf/httpd.confに以下の行を追加
+	Listen 8800
+	
+	#for DataPusher
+	NameVirtualHost *:8800
+	
+	<VirtualHost *:8800>
+	
+	    ServerName test3.bodik.jp:8800
+	
+	    # this is our app
+	    WSGIScriptAlias / /etc/ckan/datapusher.wsgi
+	
+	    # pass authorization info on (needed for rest api)
+	    WSGIPassAuthorization On
+	
+	    # Deploy as a daemon (avoids conflicts between CKAN instances)
+	    WSGIDaemonProcess datapusher display-name=demo processes=1 threads=15
+	
+	    WSGIProcessGroup datapusher
+	
+	    ErrorLog /var/log/httpd/datapusher.error.log
+	    CustomLog /var/log/httpd/datapusher.custom.log combined
+	
+	    <Directory "/" >
+	        Require all granted
+	    </Directory>
+	
+	</VirtualHost>
