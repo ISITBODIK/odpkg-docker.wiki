@@ -158,7 +158,7 @@ requirementsのpythonモジュールをインストール
 	# mkdir -p /var/lib/ckan/default
 	# chown ckan:ckan /var/lib/ckan/default
   
-managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正  
+managed-schemaではなくschema.xmlを使うように/var/solr/data/ckan/conf/solrconfig.xmlを修正  
 以下の行を<directoryFactory・・・・>の後くらいに追加する。
   
 	<schemaFactory class="ClassicIndexSchemaFactory"/>
