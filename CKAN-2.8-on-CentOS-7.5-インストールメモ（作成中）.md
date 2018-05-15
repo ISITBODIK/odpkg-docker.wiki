@@ -119,10 +119,11 @@ requirementsのpythonモジュールをインストール
 	# mkdir -p /etc/ckan/default
 	# chown -R ckan:ckan /etc/ckan/
 	# su -s /bin/bash - ckan
-	# . /usr/lib/ckan/default/bin/activate
-	# cd /usr/lib/ckan/default/bin
-	# ./paster make-config ckan /etc/ckan/default/development.ini
-  
+	$ . /usr/lib/ckan/default/bin/activate
+	$ cd /usr/lib/ckan/default/bin
+	$ ./paster make-config ckan /etc/ckan/default/development.ini
+	$ exit
+    
 /etc/ckan/default/development.iniを修正する
   
 	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default  #passは2で設定したもの
