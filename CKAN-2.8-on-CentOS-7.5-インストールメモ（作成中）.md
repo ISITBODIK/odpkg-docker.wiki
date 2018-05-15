@@ -157,8 +157,7 @@ requirementsのpythonモジュールをインストール
 (Option)アップロード用のフォルダを作成する  
   
 	# mkdir -p /var/lib/ckan/default
-	# chown apache:apache /var/lib/ckan/default
-	# chmod u+rwx /var/lib/ckan/default
+	# chown ckan:ckan /var/lib/ckan/default
   
 managed-schemaではなくschema.xmlを使うようにsolrconfig.xmlを修正  
 以下の行を<directoryFactory・・・・>の後くらいに追加する。
@@ -224,6 +223,11 @@ managed-schemaを削除する
   
 [schema.xml for Solr 7.3](https://github.com/isit-public/odpkg-docker/wiki/CKAN-2.7.3-schema.xml-for-Solr-7.3)
   
+who.iniのシンボリックリンクを作成する  
+  
+	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
+	$ exit
+  
 データベースの初期化 (データベース初期時にエラーがでるためredisを起動しておく) 
   
 	# systemctl start redis
@@ -233,10 +237,6 @@ managed-schemaを削除する
 	$ cd default/src/ckan
 	$ paster db init -c /etc/ckan/default/development.ini
   
-who.iniのシンボリックリンクを作成する  
-  
-	$ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
-	$ exit
   
  ## 6. Webサーバーの設定  
   
