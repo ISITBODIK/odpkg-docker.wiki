@@ -360,3 +360,7 @@ DataPusherをインストール
 	    </Directory>
 	
 	</VirtualHost>
+  
+httpdを再起動する
+  
+	# systemctl start httpd
