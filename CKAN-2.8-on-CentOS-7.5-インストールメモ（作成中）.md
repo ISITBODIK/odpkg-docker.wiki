@@ -10,6 +10,7 @@ firewalldをdisable（テスト環境のため）
       
 標準でインストールするとPostgreSQL9.2がインストールされるのでyumから外す  
 /etc/yum.repos.d/CentOS-Base.repoの[base]と[update]の最後の行に以下を追記  
+  
 	exclude=postgresql*
   
 必要なパッケージをインストール  
