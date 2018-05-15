@@ -299,7 +299,7 @@ detastore_defaultユーザーとDBを作成する（パスワードを設定）
 	$ createdb -O ckan_default datastore_default -E utf-8  
 	$ exit	
 
-/etc/ckan/defaultdevelopment.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
+/etc/ckan/default/development.iniを修正する。pluginにdatastoreを追加して、ckan_default、datastore_defaultのパスワードを入力  
   
 	ckan.plugins = stats text_view image_view recline_view datastore
 	ckan.datastore.write_url = postgresql://ckan_default:pass1@localhost/datastore_default
