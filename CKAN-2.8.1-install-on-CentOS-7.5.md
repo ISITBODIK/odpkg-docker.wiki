@@ -416,3 +416,6 @@ URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/
 /etc/ckan/default/development.iniを修正
   
 	ckan.plugins = ... extractor
+
+データベースの初期化
+	# paster --plugin=ckanext-extractor init -c /etc/ckan/default/development.ini
