@@ -403,3 +403,7 @@ httpdを再起動する
   
 	production.ini → development.ini
 	www-data →　apache
+  
+自動起動にしてサービスを起動する
+	# systemctl enable supervisord
+	# systemctl start supervisord
