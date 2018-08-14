@@ -385,7 +385,7 @@ httpdを再起動する
   
 	# systemctl start httpd 
 
-## 8. Supervisorのインストール
+## 9. Supervisorのインストール
 バックグラウンド処理が必要なため
   
 	# yum -y install supervisor
@@ -403,3 +403,11 @@ httpdを再起動する
   
 	# systemctl enable supervisord
 	# systemctl start supervisord
+  
+## 10.ckanext-extractorのインストール
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default
+	# pip install -e git+https://github.com/stadt-karlsruhe/ckanext-extractor#egg=ckanext-extractor
+	# pip install -r src/ckanext-extractor/requirements.txt
+  
