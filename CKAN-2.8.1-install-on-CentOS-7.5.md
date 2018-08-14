@@ -418,6 +418,7 @@ URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/
 	ckan.plugins = ... extractor (最後に追加)
   
 以下の3行を追記
+  
 	## Extractor Settings
 	ckanext.extractor.indexed_formats = pdf txt doc docx csv xls xlsx tsv html xml
 	ckanext.extractor.indexed_fields = *
