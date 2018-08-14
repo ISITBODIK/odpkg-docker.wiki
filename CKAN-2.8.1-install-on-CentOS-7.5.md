@@ -395,7 +395,7 @@ httpdを再起動する
 	[include]
 	files=/etc/supervisord.d/*.ini
   
-必要なディレクトリを作成する
+設定ファイルをコピーする
   
-	# mkdir /etc/supervisord.d
-	# mkdir /var/log/supervisord 
+	#  cp /usr/lib/ckan/default/src/ckan/ckan/config/supervisor-ckan-worker.conf /etc/supervisord.d/supervisor-ckan-worker.ini
+  
