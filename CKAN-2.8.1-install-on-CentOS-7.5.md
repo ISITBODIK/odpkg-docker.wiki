@@ -429,3 +429,9 @@ Solrの設定変更
 	　　↓
 	<lib dir="/opt/solr-7.4.0/contrib/extraction/lib" regex=".*\.jar" />
 	<lib dir="/opt/solr-7.4.0/dist/" regex="solr-cell-\d.*\.jar" />
+  
+/var/solr/data/ckan/conf/schema.xmlを修正  
+以下の2行を追加
+    
+	<dynamicField name="ckanext-extractor_*" type="text_ja" indexed="true" stored="false"/>
+	<copyField source="ckanext-extractor_*" dest="text"/>
