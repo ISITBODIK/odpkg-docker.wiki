@@ -399,3 +399,7 @@ httpdを再起動する
   
 	#  cp /usr/lib/ckan/default/src/ckan/ckan/config/supervisor-ckan-worker.conf /etc/supervisord.d/supervisor-ckan-worker.ini
   
+/etc/supervisord.d/supervisor-ckan-worker.iniを修正する
+  
+	production.ini → development.ini
+	www-data →　apache
