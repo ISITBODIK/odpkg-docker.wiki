@@ -405,7 +405,7 @@ httpdを再起動する
 	# systemctl start supervisord
   
 ## 10.ckanext-extractorのインストール
-本プラグインを導入する事で、ファイルの中身が全文検索エンジンの対象となる
+本プラグインを導入する事で、ファイルの中身が全文検索エンジンの対象となる  
 参考：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/stadt-karlsruhe/ckanext-extractor)
   
 	# . /usr/lib/ckan/default/bin/activate
