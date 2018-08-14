@@ -390,11 +390,6 @@ httpdを再起動する
   
 	# yum -y install supervisor
   
- /etc/supervisord.confの最後の2行を修正する
-  
-	[include]
-	files=/etc/supervisord.d/*.ini
-  
 設定ファイルをコピーする
   
 	#  cp /usr/lib/ckan/default/src/ckan/ckan/config/supervisor-ckan-worker.conf /etc/supervisord.d/supervisor-ckan-worker.ini
