@@ -421,3 +421,11 @@ URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/
   
 	# paster --plugin=ckanext-extractor init -c /etc/ckan/default/development.ini
   
+Solrの設定変更
+/var/solr/data/ckan/conf/solrconfig.xmlを修正
+  
+	<lib dir="${solr.install.dir:../../../..}/contrib/extraction/lib" regex=".*\.jar" />
+	<lib dir="${solr.install.dir:../../../..}/dist/" regex="solr-cell-\d.*\.jar" />
+	　　↓
+	<lib dir="/opt/solr-7.4.0/contrib/extraction/lib" regex=".*\.jar" />
+	<lib dir="/opt/solr-7.4.0/dist/" regex="solr-cell-\d.*\.jar" />
