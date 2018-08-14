@@ -420,7 +420,7 @@ URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/
 以下の3行を追記
   
 	## Extractor Settings
-	ckanext.extractor.indexed_formats = pdf txt doc docx csv xls xlsx tsv html xml
+	ckanext.extractor.indexed_formats = pdf txt doc docx csv xls xlsx tsv html xml application/csv application/vnd.ms-excel application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 	ckanext.extractor.indexed_fields = *
   
 データベースの初期化
