@@ -19,7 +19,7 @@ firewalldをdisable（テスト環境のため）
   
   
 ## 2. PostgreSQL9.6のインストール
-	# yum -y localinstall https://yum.postgresql.org/9.6/redhat/rhel-7.4-x86_64/pgdg-centos96-9.6-3.noarch.rpm  
+	# yum -y localinstall https://yum.postgresql.org/9.6/redhat/rhel-7.5-x86_64/pgdg-centos96-9.6-3.noarch.rpm  
 	# yum -y install postgresql96-server postgresql96-devel postgresql96-contrib postgresql96  
   
 エンコードをUTF-8にする
@@ -54,10 +54,10 @@ firewalldをdisable（テスト環境のため）
 ## 3. Apache Solr のダウンロードとインストール  
 ダウンロードとインストールスクリプトの実行  
   
-	# wget http://ftp.jaist.ac.jp/pub/apache/lucene/solr/7.3.0/solr-7.3.0.tgz
-	# tar xzvf solr-7.3.0.tgz
-	# cd solr-7.3.0/bin
-	# ./install_solr_service.sh /root/solr-7.3.0.tgz
+	# wget http://ftp.jaist.ac.jp/pub/apache/lucene/solr/7.4.0/solr-7.4.0.tgz
+	# tar xzvf solr-7.4.0.tgz
+	# cd solr-7.4.0/bin
+	# ./install_solr_service.sh /root/solr-7.4.0.tgz
   
 コア作成  
   
@@ -102,7 +102,7 @@ setuptoolsのバージョンを指定してCKANをインストール（/usr/lib/
   
 	$ pip install --upgrade pip
 	$ pip install setuptools==36.1
-	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.8.0#egg=ckan
+	$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.8.1#egg=ckan
   
 requirementsのpythonモジュールをインストール  
   
@@ -384,3 +384,18 @@ httpdを再起動する
 httpdを再起動する
   
 	# systemctl start httpd 
+
+## 8. Supervisorのインストール
+バックグラウンド処理が必要なため
+  
+	# yum -y install supervisor
+  
+ /etc/supervisord.confの最後の2行を修正する
+  
+	[include]
+	files=/etc/supervisord.d/*.ini
+  
+必要なディレクトリを作成する
+  
+	# mkdir /etc/supervisord.d
+	# mkdir /var/log/supervisord 
