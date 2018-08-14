@@ -435,3 +435,7 @@ Solrの設定変更
     
 	<dynamicField name="ckanext-extractor_*" type="text_ja" indexed="true" stored="false"/>
 	<copyField source="ckanext-extractor_*" dest="text"/>
+  
+Apacheの再起動
+  
+	# systemctl restart httpd
