@@ -400,5 +400,6 @@ httpdを再起動する
 	www-data →　apache
   
 自動起動にしてサービスを起動する
+  
 	# systemctl enable supervisord
 	# systemctl start supervisord
