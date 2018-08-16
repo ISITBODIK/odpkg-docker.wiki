@@ -551,5 +551,15 @@ runコマンドを自動化する
 	# . /usr/lib/ckan/default/bin/activate
 	# cd /usr/lib/ckan/default/src/ckan
 	# pip install -e  git+https://github.com/ckan/ckanext-googleanalytics.git#egg=ckanext-googleanalytics
-	# pip install -r ckanext-googleanalytics/requirements.txt
+	# pip install -r ../ckanext-googleanalytics/requirements.txt
   
+/etc/ckan/default/development.iniに以下の項目を追記する。  
+  
+	googleanalytics.id = UA-XXXXXXXX-X
+	googleanalytics.account = XXXXXX
+	googleanalytics.username = XXXXX@XXXXX.XXX
+	googleanalytics.password = XXXXXXXXXXX
+	
+	googleanalytics_resource_prefix = /downloads/
+	googleanalytics.domain = auto
+	googleanalytics.track_events = true
