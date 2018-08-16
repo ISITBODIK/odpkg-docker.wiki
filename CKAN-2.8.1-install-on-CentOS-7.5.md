@@ -459,3 +459,24 @@ CKAN Harvestを利用するために必要
   
 	# systemctl start redis
 	# systemctl enable redis
+
+## 12.ckanext-harvestのインストール
+他のCKANのデータセットを定期的に取得して同期を取る時に使うPlugin  
+  
+harvesterをインストールする  
+  
+	# . /usr/lib/ckan/default/bin/activate	
+	# pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harvest
+	# cd /usr/lib/ckan/default/src/ckanext-harvest/
+	# pip install -r pip-requirements.txt
+  
+/etc/ckan/default/development.iniを修正する  
+  
+	ckan.harvest.mq.type = redis (## Logging configurationより上に記述)
+	ckan.plugins = ・・・harvest ckan_harvester
+  
+以下の3行を追記  
+  
+	ckan.harvest.mq.hostname = localhost
+	ckan.harvest.mq.port = 6379
+	ckan.harvest.mq.redis_db = 0
