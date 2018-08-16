@@ -404,49 +404,7 @@ httpdを再起動する
 	# systemctl enable supervisord
 	# systemctl start supervisord
   
-## 10.ckanext-extractorのインストール
-本プラグインを導入する事で、ファイルの中身が全文検索エンジンの対象となる  
-URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/stadt-karlsruhe/ckanext-extractor)
-  
-	# . /usr/lib/ckan/default/bin/activate
-	# cd /usr/lib/ckan/default
-	# pip install -e git+https://github.com/stadt-karlsruhe/ckanext-extractor#egg=ckanext-extractor
-	# pip install -r src/ckanext-extractor/requirements.txt
-  
-/etc/ckan/default/development.iniを修正
-  
-	ckan.plugins = ... extractor (最後に追加)
-  
-以下の3行を追記
-  
-	## Extractor Settings
-	ckanext.extractor.indexed_formats = pdf txt doc docx csv xls xlsx tsv html xml application/csv application/vnd.ms-excel application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
-	ckanext.extractor.indexed_fields = *
-  
-データベースの初期化
-  
-	# paster --plugin=ckanext-extractor init -c /etc/ckan/default/development.ini
-  
-Solrの設定変更  
-/var/solr/data/ckan/conf/solrconfig.xmlを修正
-  
-	<lib dir="${solr.install.dir:../../../..}/contrib/extraction/lib" regex=".*\.jar" />
-	<lib dir="${solr.install.dir:../../../..}/dist/" regex="solr-cell-\d.*\.jar" />
-	　　↓
-	<lib dir="/opt/solr-7.4.0/contrib/extraction/lib" regex=".*\.jar" />
-	<lib dir="/opt/solr-7.4.0/dist/" regex="solr-cell-\d.*\.jar" />
-  
-/var/solr/data/ckan/conf/schema.xmlを修正  
-以下の2行を追加
-    
-	<dynamicField name="ckanext-extractor_*" type="text_ja" indexed="true" stored="false"/>
-	<copyField source="ckanext-extractor_*" dest="text"/>
-  
-Apacheの再起動
-  
-	# systemctl restart httpd
-  
-## 11. Redisのインストール
+## 10. Redisのインストール
 CKAN Harvestを利用するために必要  
   
 	# yum -y install redis
@@ -460,7 +418,7 @@ CKAN Harvestを利用するために必要
 	# systemctl start redis
 	# systemctl enable redis
 
-## 12.ckanext-harvestのインストール
+## 11.ckanext-harvestのインストール
 他のCKANのデータセットを定期的に取得して同期を取る時に使うPlugin  
   
 harvesterをインストールする  
@@ -544,7 +502,7 @@ runコマンドを自動化する
   
 	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/development.ini
   
-## 13.ckanext-googleanalyticsのインストール
+## 12.ckanext-googleanalyticsのインストール
   
 インストールする。  
   
@@ -565,3 +523,46 @@ runコマンドを自動化する
 	googleanalytics.track_events = true
 	
 	ckan.plugins = ・・・ googleanalytics
+  
+## 13.ckanext-extractorのインストール
+本プラグインを導入する事で、ファイルの中身が全文検索エンジンの対象となる  
+URL：[https://github.com/stadt-karlsruhe/ckanext-extractor](https://github.com/stadt-karlsruhe/ckanext-extractor)
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default
+	# pip install -e git+https://github.com/stadt-karlsruhe/ckanext-extractor#egg=ckanext-extractor
+	# pip install -r src/ckanext-extractor/requirements.txt
+  
+/etc/ckan/default/development.iniを修正
+  
+	ckan.plugins = ... extractor (最後に追加)
+  
+以下の3行を追記
+  
+	## Extractor Settings
+	ckanext.extractor.indexed_formats = pdf txt doc docx csv xls xlsx tsv html xml application/csv application/vnd.ms-excel application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+	ckanext.extractor.indexed_fields = *
+  
+データベースの初期化
+  
+	# paster --plugin=ckanext-extractor init -c /etc/ckan/default/development.ini
+  
+Solrの設定変更  
+/var/solr/data/ckan/conf/solrconfig.xmlを修正
+  
+	<lib dir="${solr.install.dir:../../../..}/contrib/extraction/lib" regex=".*\.jar" />
+	<lib dir="${solr.install.dir:../../../..}/dist/" regex="solr-cell-\d.*\.jar" />
+	　　↓
+	<lib dir="/opt/solr-7.4.0/contrib/extraction/lib" regex=".*\.jar" />
+	<lib dir="/opt/solr-7.4.0/dist/" regex="solr-cell-\d.*\.jar" />
+  
+/var/solr/data/ckan/conf/schema.xmlを修正  
+以下の2行を追加
+    
+	<dynamicField name="ckanext-extractor_*" type="text_ja" indexed="true" stored="false"/>
+	<copyField source="ckanext-extractor_*" dest="text"/>
+  
+Apacheの再起動
+  
+	# systemctl restart httpd
+  
