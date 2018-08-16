@@ -527,3 +527,12 @@ LOGファイルの作成
 	autostart=true
 	autorestart=true
 	startsecs=10
+  
+設定を反映する  
+  
+	# supervisorctl reread
+	# supervisorctl add ckan_gather_consumer
+	# supervisorctl add ckan_fetch_consumer
+	# supervisorctl start ckan_gather_consumer
+	# supervisorctl start ckan_fetch_consumer
+  
