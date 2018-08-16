@@ -480,3 +480,8 @@ harvesterをインストールする
 	ckan.harvest.mq.hostname = localhost
 	ckan.harvest.mq.port = 6379
 	ckan.harvest.mq.redis_db = 0
+  
+データベースの初期化  
+  
+	# paster --plugin=ckanext-harvest harvester initdb --config=/etc/ckan/default/development.ini
+	# systemctl restart httpd
