@@ -485,3 +485,45 @@ harvesterをインストールする
   
 	# paster --plugin=ckanext-harvest harvester initdb --config=/etc/ckan/default/development.ini
 	# systemctl restart httpd
+  
+Supervirordの設定  
+  
+LOGファイルの作成  
+  
+	# mkdir -p /var/log/ckan/std/
+	# touch /var/log/ckan/std/gather_consumer.log
+	# touch /var/log/ckan/std/fetch_consumer.log
+  
+/etc/supervisord.d/ckan_harvesting.ini　を以下の内容で新規に作成  
+  
+	; ===============================
+	; ckan harvester
+	; ===============================
+	
+	[program:ckan_gather_consumer]
+	
+	command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester gather_consumer --config=/etc/ckan/default/development.ini
+	
+	; user that owns virtual environment.
+	user=ckan
+	
+	numprocs=1
+	stdout_logfile=/var/log/ckan/std/gather_consumer.log
+	stderr_logfile=/var/log/ckan/std/gather_consumer.log
+	autostart=true
+	autorestart=true
+	startsecs=10
+	
+	[program:ckan_fetch_consumer]
+	
+	command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester fetch_consumer --config=/etc/ckan/default/development.ini
+	
+	; user that owns virtual environment.
+	user=ckan
+	
+	numprocs=1
+	stdout_logfile=/var/log/ckan/std/fetch_consumer.log
+	stderr_logfile=/var/log/ckan/std/fetch_consumer.log
+	autostart=true
+	autorestart=true
+	startsecs=10
