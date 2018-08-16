@@ -536,3 +536,10 @@ LOGファイルの作成
 	# supervisorctl start ckan_gather_consumer
 	# supervisorctl start ckan_fetch_consumer
   
+runコマンドを自動化する  
+  
+	# crontab -e
+  
+以下の1行を追記する（10分間隔でrunコマンドを実行）  
+  
+	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/development.ini
