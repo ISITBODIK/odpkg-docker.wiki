@@ -449,12 +449,13 @@ Apacheの再起動
 ## 11. Redisのインストール
 CKAN Harvestを利用するために必要  
   
-	# yum –y install redis
+	# yum -y install redis
   
 /etc/redis.confを編集  
   
 	daemonize no → daemonize yes
   
-サービスを開始して自動起動にする
+サービスを開始して自動起動にする  
+  
 	# systemctl start redis
 	# systemctl enable redis
