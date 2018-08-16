@@ -542,4 +542,4 @@ runコマンドを自動化する
   
 以下の1行を追記する（10分間隔でrunコマンドを実行）  
   
-	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/development.ini
+	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/production.ini
