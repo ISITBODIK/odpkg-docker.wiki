@@ -286,7 +286,7 @@ WSGIの設定を追記する
   
 	# chown -R apache:apache /var/lib/ckan/default
 
-## 7. DataStoreの設定 （Option）
+## 7. DataStoreの設定
   
 このExtentionを入れることで、CSVやExcelファイルがRDB化され、Web APIでデータの中身にアクセスできるようになる  
   
@@ -369,7 +369,7 @@ httpdを再起動する
   
 	# systemctl start httpd  
   
-## 8. PDF Viewの設定 （Option）  
+## 8. PDF Viewの設定  
 標準ではPDFのビューが入っていないため追加する  
   
 	# . /usr/lib/ckan/default/bin/activate
