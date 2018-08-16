@@ -472,11 +472,11 @@ harvesterをインストールする
   
 /etc/ckan/default/development.iniを修正する  
   
-	ckan.harvest.mq.type = redis (## Logging configurationより上に記述)
 	ckan.plugins = ・・・harvest ckan_harvester
   
-以下の3行を追記  
+以下の4行を追記  (## Logging configurationより上に記述)
   
+	ckan.harvest.mq.type = redis
 	ckan.harvest.mq.hostname = localhost
 	ckan.harvest.mq.port = 6379
 	ckan.harvest.mq.redis_db = 0
