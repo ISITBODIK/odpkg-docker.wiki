@@ -563,3 +563,5 @@ runコマンドを自動化する
 	googleanalytics_resource_prefix = /downloads/
 	googleanalytics.domain = auto
 	googleanalytics.track_events = true
+	
+	ckan.plugins = ・・・ googleanalytics
