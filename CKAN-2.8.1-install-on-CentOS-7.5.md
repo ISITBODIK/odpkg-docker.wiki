@@ -542,4 +542,14 @@ runコマンドを自動化する
   
 以下の1行を追記する（10分間隔でrunコマンドを実行）  
   
-	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/production.ini
+	*/10 *  *   *   *     /usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/development.ini
+  
+## 13.ckanext-googleanalyticsのインストール
+  
+インストールする。  
+  
+	# . /usr/lib/ckan/default/bin/activate
+	# cd /usr/lib/ckan/default/src/ckan
+	# pip install -e  git+https://github.com/ckan/ckanext-googleanalytics.git#egg=ckanext-googleanalytics
+	# pip install -r ckanext-googleanalytics/requirements.txt
+  
