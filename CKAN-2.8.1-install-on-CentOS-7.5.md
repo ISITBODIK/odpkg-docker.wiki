@@ -129,7 +129,7 @@ requirementsのpythonモジュールをインストール
 	port = 80
 	ckan.site_url = http://hostname
 	ckan.site_id = default
-	solr_url = http://hostname:8983/solr/#/ckan
+	solr_url = http://hostname:8983/solr/ckan
   
 (Option)アクセス数を把握するために、以下の2行を追加  
   
